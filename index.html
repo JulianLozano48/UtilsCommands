@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Navbar React Style</title>
+  <link rel="icon" href="images/icon-book.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .active-item {
+      background-color: rgba(6, 182, 212, 0.15); /* cyan suave */
+      color: #06b6d4;
+      border-radius: 0.75rem; /* rounded-xl */
+    }
+
+    .dark .active-item {
+      background-color: rgba(6, 182, 212, 0.25);
+    }
+
+    .rotate-down {
+      transform: rotate(90deg);
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors">
+
+  <!-- NAVBAR SUPERIOR -->
+  <nav class="
+    font-medium
+    tracking-wide
+    bg-white dark:bg-[#0B1017]
+    border-b border-gray-200 dark:border-gray-800
+    text-gray-900 dark:text-gray-100
+    transition-colors duration-300
+  ">
+    <div class="max-w-7xl mx-auto flex items-center h-16 px-4 gap-6">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <img src="images/icon-book.png" class="w-8 h-8" />
+        <span class="font-semibold text-lg text-gray-100">
+          Docs Commands
+        </span>
+      </div>
+
+      <!-- Buscador centrado -->
+      <div class="flex-1 flex justify-center">
+        <div class="w-full max-w-2xl relative">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Búsqueda"
+            class="w-full py-2 pl-10 pr-4 rounded-full
+                  bg-gray-100 dark:bg-gray-800
+                  text-gray-900 dark:text-gray-100
+                  placeholder-gray-500 dark:placeholder-gray-400
+                  transition-colors
+                  outline-none focus:ring-1 focus:ring-cyan-500"
+                  
+          />
+
+          <svg class="absolute left-3 top-2.5 text-gray-400 w-5 h-5"
+              fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Links del navbar -->
+      <div class="hidden md:flex items-center gap-6 text-sm">
+
+        <!-- Botón tema -->
+        <button
+          id="themeToggle"
+          class="p-2 rounded-lg bg-[#2B303A] hover:bg-[#353B45] transition"
+        >
+          <span id="themeIcon"></span>
+        </button>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="flex">
+
+    <!-- SIDEBAR -->
+    <aside class="
+      w-72 h-[calc(100vh-4rem)]
+      bg-white dark:bg-gray-900
+      border-r border-gray-200 dark:border-gray-700
+      overflow-y-auto
+      fixed
+    ">
+
+      <nav class="p-3 space-y-2">
+
+        <!-- SECCIÓN 1 -->
+        <div class="menu-section">
+          <button class="menu-toggle w-full flex justify-between items-center p-3 rounded-xl
+            text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+            
+            <span class="font-semibold">Inicio rápido</span>
+
+            <svg class="arrow transition-transform w-4 h-4" fill="none"
+                stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"/>
+            </svg>
+
+          </button>
+
+          <div class="menu-content pl-4 overflow-hidden max-h-0 transition-all duration-300">
+
+            <a href="#" class="menu-item block font-semibold p-2 text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-500">
+              Describir la UI
+            </a>
+
+            <a href="#" class="menu-item block font-semibold p-2 text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-500">
+              Tu primer componente
+            </a>
+
+            <a href="#" class="menu-item block font-semibold p-2 text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-500">
+              JSX Básico
+            </a>
+
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <div class="menu-section">
+          <button class="menu-toggle w-full flex justify-between items-center p-2 rounded
+            text-gray-800 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
+            <span class="font-semibold">Interactividad</span>
+            <span class="arrow transition-transform">▶</span>
+          </button>
+
+          <div class="menu-content pl-4 overflow-hidden max-h-0 transition-all duration-300">
+            <a href="#" class="block p-2 text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-500">
+              Estado
+            </a>
+            <a href="#" class="block p-2 text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-500">
+              Eventos
+            </a>
+            <a href="#" class="block p-2 text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-500">
+              Hooks
+            </a>
+          </div>
+        </div>
+
+      </nav>
+    </aside>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/search.js"></script>
+
+  <!-- SCRIPT DEL SIDEBAR -->
+  <script>
+    document.querySelectorAll(".menu-toggle").forEach(button => {
+      button.addEventListener("click", () => {
+
+        const content = button.nextElementSibling;
+        const arrow = button.querySelector(".arrow");
+
+        if (content.style.maxHeight) {
+          content.style.maxHeight = null;
+          arrow.classList.remove("rotate-down");
+        } else {
+          content.style.maxHeight = content.scrollHeight + "px";
+          arrow.classList.add("rotate-down");
+        }
+      });
+    });
+
+
+    // Manejo de item seleccionado
+    const menuItems = document.querySelectorAll(".menu-item");
+
+    menuItems.forEach(item => {
+      item.addEventListener("click", () => {
+
+        menuItems.forEach(i => i.classList.remove("active-item"));
+
+        item.classList.add("active-item");
+      });
+    });
+  </script>
+
+</body>
+</html>
